@@ -1,0 +1,61 @@
+{
+  "name": "vscode-lumantir",
+  "displayName": "Lumantir",
+  "description": "The whole world, live, in your status bar: risk from 1 to 5, live numbers, regions, forecasts and today's briefing.",
+  "version": "0.1.0",
+  "publisher": "lumantir",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#0F0E0D", "theme": "dark" },
+  "homepage": "https://lumantir.com",
+  "repository": { "type": "git", "url": "https://github.com/lumantir/vscode-lumantir.git" },
+  "bugs": { "url": "https://github.com/lumantir/vscode-lumantir/issues" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "keywords": ["lumantir", "world", "live", "risk", "forecast", "status bar", "briefing"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      { "command": "lumantir.ask", "title": "Ask the world", "category": "Lumantir" },
+      { "command": "lumantir.showBriefing", "title": "Show briefing", "category": "Lumantir" },
+      { "command": "lumantir.setApiKey", "title": "Set API key", "category": "Lumantir" },
+      { "command": "lumantir.getKey", "title": "Get a key", "category": "Lumantir" }
+    ],
+    "configuration": {
+      "title": "Lumantir",
+      "properties": {
+        "lumantir.refreshMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 15,
+          "order": 1,
+          "markdownDescription": "How often the status bar asks Lumantir for fresh numbers, in minutes (at least 15). The rotating numbers in between come from the same answer and cost nothing."
+        },
+        "lumantir.baseUrl": {
+          "type": "string",
+          "default": "https://lumantir.com/mcp",
+          "order": 99,
+          "markdownDescription": "Advanced. The Lumantir endpoint. Leave as is; only change it for local testing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node --test \"test/*.test.mjs\"",
+    "vscode:prepublish": "npm run compile",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "~1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

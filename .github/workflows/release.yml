@@ -1,0 +1,32 @@
+name: release
+
+# Builds the .vsix on a version tag (v0.1.0, v0.2.0, ...) and attaches it to the GitHub release.
+# Publishing to the Visual Studio Marketplace stays manual: the owner runs `npx @vscode/vsce publish`.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check the icon is in place
+        run: test -f images/icon.png
+      - run: npx @vscode/vsce package --out vscode-lumantir-${GITHUB_REF_NAME#v}.vsix
+      - name: Create the GitHub release with the .vsix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" vscode-lumantir-*.vsix --title "$GITHUB_REF_NAME" --generate-notes
