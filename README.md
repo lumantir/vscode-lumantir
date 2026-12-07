@@ -6,7 +6,7 @@
 <p align="center"><b>The whole world, live, in your status bar.</b><br><sub>We compute the future.</sub></p>
 
 <p align="center">
-  <a href="https://lumantir.com/en/agente/"><img alt="Get your key" src="https://img.shields.io/badge/get%20your%20key-lumantir.com-F0A019?style=flat-square&labelColor=0F0E0D"></a>
+  <a href="https://lumantir.com/en/agent/"><img alt="Get your key" src="https://img.shields.io/badge/get%20your%20key-lumantir.com-F0A019?style=flat-square&labelColor=0F0E0D"></a>
   <img alt="VS Code" src="https://img.shields.io/badge/vs%20code-1.85%2B-FAFAF9?style=flat-square&labelColor=0F0E0D">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-85827C?style=flat-square&labelColor=0F0E0D">
 </p>
@@ -53,7 +53,7 @@
 ## Install
 
 1. Install **Lumantir** from the Extensions view (or `code --install-extension lumantir.vscode-lumantir`).
-2. Run **Lumantir: Get a key** and copy your `lum_...` key from **[lumantir.com/en/agente](https://lumantir.com/en/agente/)**.
+2. Run **Lumantir: Get a key** and copy your `lum_...` key from **[lumantir.com/en/agent](https://lumantir.com/en/agent/)**.
 3. Run **Lumantir: Set API key** and paste it. The key is kept in the editor's secret storage, never in settings files.
 
 ## Commands
@@ -63,7 +63,7 @@
 | **Lumantir: Ask the world** | Pick one: **Now**, **Watch a region**, **Should I worry about…**, **What if…**, **Briefing**. The answer opens in a panel beside your code. |
 | **Lumantir: Show briefing** | Today in 5 short answers: risk, hottest conflicts, markets, what to watch, the track record. Also opens when you click the status bar. |
 | **Lumantir: Set API key** | Save your `lum_...` key. |
-| **Lumantir: Get a key** | Opens [lumantir.com/en/agente](https://lumantir.com/en/agente/). |
+| **Lumantir: Get a key** | Opens [lumantir.com/en/agent](https://lumantir.com/en/agent/). |
 
 Regions to try: `hormuz`, `black sea`, `taiwan`, `red sea`, `baltic`, `europe`.
 
@@ -94,7 +94,7 @@ Package with `npx @vscode/vsce package` (the logo is in `images/icon.png`).
 
 ## License
 
-MIT for this code. The answers belong to Lumantir and follow the [terms of use](https://lumantir.com/en/agente/#termos): personal or internal use, no resale, no model training.
+MIT for this code. The answers belong to Lumantir and follow the [terms of use](https://lumantir.com/en/agent/#termos): personal or internal use, no resale, no model training.
 
 ---
 

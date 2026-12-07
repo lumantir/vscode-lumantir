@@ -2,7 +2,7 @@
   "name": "vscode-lumantir",
   "displayName": "Lumantir",
   "description": "The whole world, live, in your status bar: risk from 1 to 5, live numbers, regions, forecasts and today's briefing.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "lumantir",
   "license": "MIT",
   "icon": "images/icon.png",
