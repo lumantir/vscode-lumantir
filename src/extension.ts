@@ -13,7 +13,7 @@ import {
 
 const SECRET_KEY = "lumantir.apiKey";
 const STATE_WORLD = "lumantir.lastWorld";
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 interface StoredWorld {
   at: number;
@@ -122,7 +122,7 @@ async function refresh(force: boolean): Promise<void> {
     return;
   }
   try {
-    const raw = await lm.call("estado_do_mundo");
+    const raw = await lm.call("world_state");
     world = worldFrom(raw);
     fetchedAt = Date.now();
     note = undefined;
@@ -167,7 +167,7 @@ async function askTheWorld(): Promise<void> {
   switch (pick.id) {
     case "now":
       return show("The world now", async (lm) => {
-        const raw = await lm.call("estado_do_mundo");
+        const raw = await lm.call("world_state");
         world = worldFrom(raw);
         fetchedAt = Date.now();
         await ctx.globalState.update(STATE_WORLD, { at: fetchedAt, raw } satisfies StoredWorld);
