@@ -12,7 +12,7 @@ async function fetchAll() {
   const s = await startFake();
   try {
     const lm = new Lumantir({ apiKey: KEY, baseUrl: s.url });
-    const raw = await lm.call("estado_do_mundo");
+    const raw = await lm.call("world_state");
     const world = worldFrom(raw);
     const briefing = await lm.briefing();
     const watch = await lm.watch("hormuz");
